@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Vacío Bien Organizado</title>
+<meta name="description" content="Serie de animación sobre una oficina al borde del universo: burocracia cósmica, sistemas rotos y gente que sigue viniendo a trabajar.">
+<style>
+  :root{
+    --bg:#f3f2ef; --bg2:#e8e7e3; --ink:#1c1b1e; --muted:#6f6c68;
+    --card:#ffffff; --line:#dedcd6; --accent:#2f4fd0; --accent2:#7a4fd0;
+    --star:transparent;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#08080c; --bg2:#101019; --ink:#eceaf2; --muted:#908da0;
+      --card:#13131c; --line:#242436; --accent:#6f8cff; --accent2:#b08cff;
+      --star:#ffffff;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(900px 520px at 18% -8%, var(--bg2), transparent 62%),
+      radial-gradient(760px 440px at 92% 4%, var(--bg2), transparent 58%),
+      var(--bg);
+    font:17px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:64px 16px 56px}
+
+  header{text-align:center; margin:0 0 42px}
+  .window{
+    width:132px; height:92px; margin:0 auto 22px; border-radius:6px;
+    background:#05050a; border:4px solid var(--line); position:relative; overflow:hidden;
+    box-shadow:0 16px 34px rgba(0,0,0,.22);
+  }
+  .window::before{
+    content:""; position:absolute; inset:-30%;
+    background:
+      radial-gradient(42px 16px at 52% 46%, rgba(130,170,255,.95), rgba(60,90,220,.45) 55%, transparent 72%),
+      radial-gradient(1.4px 1.4px at 18% 28%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 72% 20%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 34% 72%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 84% 66%, #fff, transparent),
+      radial-gradient(1px 1px at 60% 84%, #fff, transparent),
+      radial-gradient(1px 1px at 12% 60%, #fff, transparent);
+    transform:rotate(-16deg);
+    animation:drift 16s ease-in-out infinite alternate;
+  }
+  .window::after{
+    content:""; position:absolute; left:50%; top:0; width:4px; height:100%;
+    background:var(--line); transform:translateX(-2px);
+  }
+  @keyframes drift{from{transform:rotate(-16deg) translate(0,0)}to{transform:rotate(-16deg) translate(-10px,6px)}}
+  @media (prefers-reduced-motion: reduce){ .window::before{animation:none} }
+
+  h1{font-size:clamp(34px,6.6vw,58px); margin:0 0 12px; letter-spacing:-.03em; line-height:1.05}
+  .tag{color:var(--muted); font-size:clamp(17px,2.4vw,20px); margin:0 auto; max-width:34ch}
+
+  .facts{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:26px 0 0}
+  .facts span{
+    background:var(--card); border:1px solid var(--line); border-radius:999px;
+    padding:7px 16px; font-size:15px; color:var(--muted);
+  }
+
+  .shelf{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:46px 0 0}
+  .shelf figure{margin:0}
+  .shelf img{
+    display:block; width:100%; aspect-ratio:16/9; object-fit:cover;
+    border-radius:14px; border:1px solid var(--line);
+    box-shadow:0 12px 28px rgba(0,0,0,.16);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .shelf img:hover{transform:translateY(-6px); box-shadow:0 20px 38px rgba(0,0,0,.24)}
+  @media (max-width:560px){ .shelf{grid-template-columns:1fr} }
+
+  .links{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:46px 0 0}
+  .links a{
+    text-decoration:none; color:var(--ink); background:var(--card);
+    border:1px solid var(--line); border-radius:999px;
+    padding:13px 24px; font-weight:650; font-size:16px;
+    transition:transform .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .links a:hover{transform:translateY(-3px); border-color:var(--accent); color:var(--accent)}
+  .links a.main{background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 10px 24px rgba(47,79,208,.28)}
+  .links a.main:hover{color:#fff}
+  .links a.tip:hover{border-color:var(--accent2); color:var(--accent2)}
+
+  .work{
+    margin:54px auto 0; max-width:640px; text-align:center;
+    background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px 26px;
+  }
+  .work h2{margin:0 0 8px; font-size:21px; letter-spacing:-.01em}
+  .work p{margin:0; color:var(--muted)}
+  .work a{color:var(--accent); font-weight:650; text-decoration:none; border-bottom:1px solid transparent}
+  .work a:hover{border-bottom-color:var(--accent)}
+
+  footer{margin:54px 0 0; text-align:center; color:var(--muted); font-size:14px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="window" aria-hidden="true"></div>
+      <h1>El Vacío Bien Organizado</h1>
+      <p class="tag">Una oficina al borde del universo. Los sistemas fallan, la galaxia sigue ahí fuera y todos vuelven el lunes.</p>
+      <div class="facts">
+        <span>animación</span>
+        <span>humor de oficina</span>
+        <span>una persona, diez mundos</span>
+      </div>
+    </header>
+
+    <section class="shelf">
+      <figure><img src="img/ventana_galaxia.jpg" alt="Dos compañeros de oficina mirando una galaxia por la ventana" loading="lazy"></figure>
+      <figure><img src="img/gato_nieve.jpg" alt="Un gato sentado en el alféizar junto a archivadores, con nieve y estrellas al otro lado del cristal" loading="lazy"></figure>
+      <figure><img src="img/oficina_formulario.jpg" alt="Un empleado rellenando a mano un formulario en una oficina abierta" loading="lazy"></figure>
+      <figure><img src="img/entropio_cafe.jpg" alt="Un compañero mayor con gafas en el office, delante del reglamento de la cocina" loading="lazy"></figure>
+    </section>
+
+    <nav class="links">
+      <a class="main" href="https://www.youtube.com/@elvaciobienorganizado">Ver en YouTube</a>
+      <a href="https://www.patreon.com/cw/ElVacioBienOrganizado">Patreon</a>
+      <a class="tip" href="https://ko-fi.com/qqq0315">Invítame a un café</a>
+    </nav>
+
+    <section class="work">
+      <h2>Colaboraciones</h2>
+      <p>¿Una animación para tu marca, tu app o tu tienda? ¿Un personaje que pasa por aquí?
+         Escríbenos desde la <a href="https://www.youtube.com/@elvaciobienorganizado/about">página del canal</a>.</p>
+    </section>
+
+    <footer>
+      <a href="privacy.html">Política de privacidad</a>
+    </footer>
+  </main>
+</body>
+</html>
